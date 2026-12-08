@@ -138,6 +138,8 @@ becomes the truth for that component, and the Shapley arithmetic is the same.
   arithmetic would not change.
 * **Small CPU models.** The segmenter is a three-level U-Net trained on CPU; the comparison between
   designs, not the absolute accuracy, is the point.
+* **Four worlds is a small sample.** One world retrained on a different CPU moved wrong approvals
+  from 1.3 to 2.7 per 1,000. Read the per-world tables before trusting a gap smaller than that.
 
 ## Run it
 
@@ -152,6 +154,11 @@ uvicorn prc.service.app:create_app --factory --port 8080
 cd ../web && npm ci && npm run dev          # the console
 ```
 
-Dev results reproduce exactly on one machine (hash `{{DEV_HASH}}`). CI reruns dev world 1 from scratch,
-every design, and checks each metric agrees within 0.02 (torch kernels can differ in the last bits
-across CPUs). Held-out worlds ran once, after the claims were committed; see `docs/HELDOUT_LOG.md`.
+Dev results reproduce byte for byte on the machine that produced them (hash `{{DEV_HASH}}`,
+`prc.cli reproduce --strict`). They do not reproduce across CPUs: torch kernels round differently,
+and twelve rounds of training amplify it. CI retrains dev world 1 from scratch on a GitHub runner,
+fails only if the pipeline breaks, and writes every moved metric and every claim to the job summary.
+On the first such run (8 Dec 2026) world 1's platform automated 28% instead of 24% and made 2.7 wrong
+approvals per 1,000 instead of 1.3; four of the 13 claims would have failed on that one world. That
+is the spread a single world carries, and why claims are judged on the mean of four. Held-out worlds
+ran once, after the claims were committed; see `docs/HELDOUT_LOG.md`.

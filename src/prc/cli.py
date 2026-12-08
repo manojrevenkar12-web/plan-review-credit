@@ -16,7 +16,9 @@ def main() -> None:
     sub.add_parser("track", help="log results to MLflow")
     rp = sub.add_parser("reproduce", help="rerun one dev world and compare it with results/dev.json")
     rp.add_argument("--seed", type=int, default=1)
-    rp.add_argument("--tol", type=float, default=0.02, help="largest allowed difference on any rate metric")
+    rp.add_argument("--tol", type=float, default=0.02, help="difference on a rate metric that counts as moved")
+    rp.add_argument("--strict", action="store_true", help="fail on any moved metric (same machine as dev.json)")
+    rp.add_argument("--summary", default=None, help="also write the comparison as markdown to this file")
     t = sub.add_parser("train", help="train the service bundle on a synthetic labelled set")
     t.add_argument("--seed", type=int, default=1)
     a = ap.parse_args()
@@ -40,11 +42,16 @@ def main() -> None:
     elif a.cmd == "reproduce":
         from .lab.study import reproduce
 
-        bad = reproduce(a.seed, a.tol)
-        if bad:
-            print("\n".join(bad))
+        fails, report = reproduce(a.seed, a.tol, a.strict)
+        text = "\n".join([f"## Dev world {a.seed}, retrained from scratch", ""] + report) + "\n"
+        print(text)
+        if a.summary:
+            with open(a.summary, "a") as f:
+                f.write(text)
+        if fails:
+            print("\n".join(["structural mismatches:" if not a.strict else "moved metrics:"] + fails))
             raise SystemExit(1)
-        print(f"world {a.seed} reproduces within {a.tol}")
+        print(f"world {a.seed}: ran end to end" + (f", every metric within {a.tol}" if a.strict else ""))
     elif a.cmd == "train":
         from .service.bundle import train_bundle
 

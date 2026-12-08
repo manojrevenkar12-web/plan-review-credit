@@ -153,22 +153,39 @@ def run_heldout(force: str | None = None) -> dict:
     return out
 
 
-def reproduce(seed: int, tol: float) -> list[str]:
-    """Rerun every design on one dev world and list the metrics that moved by more than ``tol``
-    (rates) or more than ``tol`` x 50 (per-1,000 counts and hours). Torch kernels can differ in the
-    last bits across CPUs, so this is a tolerance check, not a byte comparison."""
+def reproduce(seed: int, tol: float, strict: bool = False) -> tuple[list[str], list[str]]:
+    """Rerun every design on one dev world from scratch and compare it with ``results/dev.json``.
+
+    Returns ``(failures, report)``. On the machine that produced dev.json the rerun matches byte for
+    byte, and ``strict`` fails any metric that moved by more than ``tol`` (rates) or ``tol`` x 50
+    (per-1,000 counts and hours). On other CPUs torch kernels round differently and training
+    amplifies it, so without ``strict`` only structural mismatches fail (a metric missing, or present
+    in one run and empty in the other) and every difference is reported, with whether each claim
+    would hold on this world alone."""
     dev = json.loads((RESULTS / "dev.json").read_text())
-    ref = next(w for w in dev["worlds"] if w["seed"] == seed)["designs"]
-    got = {r["design"]: r["metrics"] for r in (_tidy(run_design(seed, n)) for n in all_designs())}
-    bad = []
+    ref_world = next(w for w in dev["worlds"] if w["seed"] == seed)
+    got_world = {"seed": seed, "designs": {r["design"]: r["metrics"] for r in (_tidy(run_design(seed, n)) for n in all_designs())}}
+    ref, got = ref_world["designs"], got_world["designs"]
+    fails, report = [], ["| metric | dev.json | rerun | moved |", "|---|---:|---:|---|"]
     for design, metrics in ref.items():
         for k, v in metrics.items():
-            g = got[design].get(k)
-            if v is None or g is None:
-                if v != g:
-                    bad.append(f"{design}.{k}: {v} vs {g}")
+            g = got.get(design, {}).get(k, "missing")
+            if g == "missing" or (v is None) != (g is None):
+                fails.append(f"{design}.{k}: {v} vs {g}")
+                continue
+            if v is None:
                 continue
             limit = tol * 50 if ("per_1k" in k or "rounds" in k) else tol
-            if abs(g - v) > limit:
-                bad.append(f"{design}.{k}: {v} vs {g}")
-    return bad
+            moved = abs(g - v) > limit
+            if moved:
+                report.append(f"| {design}.{k} | {v:.4g} | {g:.4g} | yes |")
+                if strict:
+                    fails.append(f"{design}.{k}: {v} vs {g}")
+    a, b = aggregate([ref_world]), aggregate([got_world])
+    report += ["", f"Claims on world {seed} alone (they are judged on the mean of four worlds):", "",
+               "| claim | dev.json | rerun |", "|---|---|---|"]
+    for c in load("claims.json")["claims"]:
+        (ha, va), (hb, vb) = check(a, c), check(b, c)
+        report.append(f"| {c['id']} | {'holds' if ha else 'fails'} ({va:.3g}) | {'holds' if hb else 'fails'} ({vb:.3g}) |")
+    return fails, report
+

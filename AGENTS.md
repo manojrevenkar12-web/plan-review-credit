@@ -19,7 +19,9 @@ Rules for anyone (person or agent) changing this repository.
 6. **Results are generated.** `results/*.json`, `README.md`, `docs/cases/*.png` and
    `web/public/data/report.json` come from the CLI. Edit `docs/README.template.md`, not `README.md`.
 7. **Deterministic training.** One thread, fixed seeds, `torch.use_deterministic_algorithms(True)`.
-   Dev results reproduce byte for byte; CI checks the hash.
+   Dev results reproduce byte for byte on one machine (`reproduce --strict`). Across CPUs they do
+   not; CI retrains world 1, fails only on a broken pipeline and reports the drift. Never widen a
+   tolerance to make a number match.
 8. **Say what is simulated.** Any new mechanic gets a line in the README's limits section.
 
 ## Commands
