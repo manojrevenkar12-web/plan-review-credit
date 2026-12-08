@@ -1,0 +1,51 @@
+{
+  "habitable": [
+    "living",
+    "bedroom"
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "kind": "min_area",
+      "value": 7.0,
+      "tol": 0.6,
+      "text": "Every habitable room shall have a clear floor area of not less than 7.0 m2."
+    },
+    {
+      "id": "R2",
+      "kind": "min_dim",
+      "value": 2.35,
+      "tol": 0.1,
+      "text": "No clear dimension of a habitable room shall be less than 2.35 m."
+    },
+    {
+      "id": "R3",
+      "kind": "door_width",
+      "value": 0.75,
+      "tol": 0.1,
+      "text": "Every door on a route through the dwelling shall give a clear opening of not less than 0.75 m."
+    },
+    {
+      "id": "R4",
+      "kind": "travel",
+      "value": 18.0,
+      "tol": 0.6,
+      "text": "No point in a habitable room shall be more than 18.0 m from an exit, measured along the route of travel."
+    },
+    {
+      "id": "R5",
+      "kind": "forbidden_door",
+      "a": "bathroom",
+      "b": "kitchen",
+      "text": "A bathroom shall not open directly into a kitchen."
+    },
+    {
+      "id": "R6",
+      "kind": "exits",
+      "area": 110.0,
+      "value": 2,
+      "tol": 3.0,
+      "text": "A dwelling with a gross floor area over 110 m2 shall have at least two exits."
+    }
+  ]
+}

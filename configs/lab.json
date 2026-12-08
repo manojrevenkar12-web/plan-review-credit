@@ -1,0 +1,64 @@
+{
+  "dev_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "heldout_seeds": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "workers": 2,
+  "training": {
+    "segmenter_epochs": 32,
+    "reader_epochs": 8,
+    "verdict_epochs": 24,
+    "finetune_epochs": 4,
+    "replay": 6,
+    "finetune_lr": 0.0003,
+    "verdict_batch": 120
+  },
+  "review_minutes": 40,
+  "audit_share": 0.1,
+  "label_budget_minutes": 480,
+  "label_minutes": {
+    "assess": 6,
+    "seg": 20,
+    "read": 2,
+    "meas": 5
+  },
+  "routing": {
+    "k_grid": [
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      6.0
+    ],
+    "k_step": 0.5,
+    "k_max": 8.0,
+    "e2e_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.48
+    ],
+    "uncertain_q": 0.9,
+    "read_q": 0.1,
+    "conformal_q": 0.95,
+    "conformal_min": 40
+  },
+  "style_gate": {
+    "window": 40,
+    "slack": 0.05
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "designs": {
+    "human_only": {"kind": "human", "notes": "Every plan goes to a reviewer, as today."},
+    "end_to_end": {"kind": "end_to_end", "learn": "verdicts", "notes": "One CNN reads the plan and outputs pass/fail per rule; retrained on every reviewed verdict."},
+    "first_deployment": {"kind": "composite", "learn": "none", "style_gate": false, "route_uncertainty": false, "notes": "The composite pipeline, routed on rule margins only, never retrained."},
+    "platform": {"kind": "composite", "learn": "credit", "notes": "Composite pipeline; routes on margins, model uncertainty and unseen drafting styles; spends the label budget where credit assignment says the errors come from."}
+  },
+  "ablations": {
+    "uniform_labels": {"kind": "composite", "learn": "uniform", "notes": "Same budget, split evenly across masks, tags and measurements."},
+    "segmenter_labels": {"kind": "composite", "learn": "segmenter", "notes": "Same budget, all on masks for the vision model."},
+    "no_style_gate": {"kind": "composite", "learn": "credit", "style_gate": false, "notes": "No quarantine for a drafting style the models have not seen."},
+    "margin_only_routing": {"kind": "composite", "learn": "credit", "route_uncertainty": false, "notes": "Routes on rule margins only, ignoring segmenter and reader confidence."}
+  }
+}

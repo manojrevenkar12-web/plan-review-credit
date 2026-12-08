@@ -1,0 +1,37 @@
+/* Drafting film, graphite ink, and the reviewer's red pen. One colour per design and per
+   component, used wherever it appears; neither palette carries meaning without a label. */
+:root {
+  --ink: #15181a;
+  --ink-2: #4c5458;
+  --ink-3: #7b8488;
+  --film: #f3f5f4;
+  --sheet: #ffffff;
+  --rule: #d5dbd9;
+  --rule-soft: #e6eae8;
+  --redline: #c8102e;
+  --approved: #00806a;
+
+  --platform: #00806a;
+  --first: #c2410c;
+  --e2e: #5b5bd6;
+  --human: #8a9396;
+
+  --seg: #2c6fb7;
+  --read: #d08c10;
+  --meas: #b0306a;
+
+  --display: "Archivo Variable", system-ui, sans-serif;
+  --body: "Public Sans Variable", system-ui, sans-serif;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-4: 2.6rem;
+  --step-6: 4.2rem;
+  --gap-s: 0.5rem;
+  --gap-m: 1rem;
+  --gap-l: 2.75rem;
+  --radius: 2px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 280ms;
+}

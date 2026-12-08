@@ -1,0 +1,31 @@
+{
+  "written": "2026-12-08, from the dev worlds (hash 20bb82aa46ea2c9c), before the held-out run",
+  "claims": [
+    {"id": "credit_finds_culprit", "metric": "platform.top_repair_rate", "min": 0.75,
+     "text": "Swapping in the component credit assignment blames fixes at least 75% of wrong verdicts on its own"},
+    {"id": "credit_beats_others", "metric": "platform.top_repair_rate", "minus": "platform.other_repair_rate", "min": 0.5,
+     "text": "That is at least 50 points more than swapping in one of the other components"},
+    {"id": "few_wrong_approvals", "metric": "platform.false_approvals_per_1k", "max": 2.5,
+     "text": "The platform makes at most 2.5 wrong approvals per 1,000 plans"},
+    {"id": "safer_than_first", "metric": "platform.false_approvals_per_1k", "ratio_to": "first_deployment.false_approvals_per_1k", "max": 0.5,
+     "text": "At most half the wrong approvals of the first deployment"},
+    {"id": "first_rejects_new_style", "metric": "first_deployment.false_rejections_per_1k", "min": 20,
+     "text": "The first deployment wrongly rejects at least 20 plans per 1,000 once the new style arrives"},
+    {"id": "routing_is_the_safety", "metric": "platform.no_routing_false_approvals_per_1k", "min": 20,
+     "text": "Without routing, the platform's own verdicts would approve at least 20 non-compliant plans per 1,000"},
+    {"id": "e2e_unsafe", "metric": "end_to_end.false_approvals_per_1k", "ratio_to": "platform.false_approvals_per_1k", "min": 5,
+     "text": "The end-to-end CNN makes at least 5x the platform's wrong approvals"},
+    {"id": "new_style_learned", "metric": "platform.accuracy_B_last3", "min": 0.82,
+     "text": "Verdicts on the new style are right at least 82% of the time in the last three rounds"},
+    {"id": "recovers", "metric": "platform.recover_rate", "min": 0.75,
+     "text": "The platform gets back to its pre-shift accuracy on the new style in at least 3 of 4 worlds"},
+    {"id": "vision_labels_not_enough", "metric": "segmenter_labels.accuracy_B_last3", "max": 0.75,
+     "text": "Spending every label on the vision model leaves new-style accuracy at 75% or below"},
+    {"id": "credit_as_good_as_even", "metric": "platform.accuracy_B_last3", "minus": "uniform_labels.accuracy_B_last3", "min": -0.02,
+     "text": "Credit-guided labels do at least as well as an even split on the new style (within 2 points)"},
+    {"id": "saves_hours", "metric": "platform.review_hours_per_1k", "ratio_to": "human_only.review_hours_per_1k", "max": 0.9,
+     "text": "The platform needs at most 90% of the reviewer hours of reviewing everything"},
+    {"id": "forgetting_bounded", "metric": "platform.accuracy_A_post", "minus": "platform.accuracy_pre", "min": -0.12,
+     "text": "Learning the new style costs the old style at most 12 points of accuracy"}
+  ]
+}

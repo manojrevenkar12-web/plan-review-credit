@@ -1,0 +1,27 @@
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'prc_decisions_total{decision="review"}'
+        values: '0+10x200'
+      - series: 'prc_decisions_total{decision="approve"}'
+        values: '0+0x200'
+    alert_rule_test:
+      - eval_time: 190m
+        alertname: PlanReviewAutomationCollapsed
+        exp_alerts:
+          - exp_labels: {severity: ticket}
+            exp_annotations:
+              summary: "More than 90% of plans routed to reviewers for 2h: a new drafting style or a bad model release"
+  - interval: 1h
+    input_series:
+      - series: 'prc_blame_total{component="meas"}'
+        values: '0+1x168 168+20x24'
+    alert_rule_test:
+      - eval_time: 192h
+        alertname: PlanReviewBlameShift
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations:
+              summary: "Measurement blamed three times more than usual: check scale and calibration for new submitters"

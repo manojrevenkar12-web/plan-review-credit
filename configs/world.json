@@ -1,0 +1,52 @@
+{
+  "image_px": 128,
+  "styles": {
+    "A": {
+      "m_per_px": 0.14,
+      "wall_m": 0.24,
+      "walls": "solid",
+      "doors": "swing",
+      "glyphs": "A"
+    },
+    "B": {
+      "m_per_px": 0.11,
+      "wall_m": 0.3,
+      "walls": "poche",
+      "doors": "sliding",
+      "glyphs": "B"
+    }
+  },
+  "nominal_m_per_px": 0.14,
+  "building_m": [
+    8.6,
+    12.8
+  ],
+  "min_room_m": 2.45,
+  "max_room_m": 6.4,
+  "door_m": {
+    "typical": [
+      0.95,
+      1.1
+    ],
+    "narrow": [
+      0.55,
+      0.68
+    ],
+    "narrow_p": 0.035,
+    "exit": [
+      1.0,
+      1.15
+    ]
+  },
+  "extra_door_p": 0.2,
+  "second_exit_p": 0.55,
+  "noise_sd": 0.05,
+  "initial_labelled": 240,
+  "validation": 80,
+  "rounds": 12,
+  "plans_per_round": 250,
+  "shift": {
+    "round": 5,
+    "style_b_share": 0.5
+  }
+}

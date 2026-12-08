@@ -1,0 +1,7 @@
+{
+  "known_styles": ["A"],
+  "k": 1.0,
+  "seg_uncertain_max": 0.01,
+  "read_conf_min": 0.8,
+  "cache_plans": 2000
+}
