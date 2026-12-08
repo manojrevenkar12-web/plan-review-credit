@@ -213,6 +213,7 @@ def render(with_cases: bool = True) -> None:
             for c in cases
         ),
         "DEV_HASH": dev["hash"],
+        "FORGET": f"{100 * (p['accuracy_pre'] - p['accuracy_A_post']):.0f}",
     }
     text = (ROOT / "docs" / "README.template.md").read_text()
     for k, v in subs.items():

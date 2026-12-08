@@ -20,14 +20,18 @@ export default function App() {
           <p className="titleblock__project">Plan review · composite AI with credit assignment</p>
           <motion.h1 initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}>
             {p ? (
-              <>
-                {pct(p.automation)} of plans decided without a reviewer, {fmt(p.false_approvals_per_1k, 1)} wrong approvals per 1,000.
-              </>
+              <>The component credit assignment blames fixes {pct(p.top_repair_rate)} of wrong verdicts on its own.</>
             ) : (
               "Which part of the pipeline got the plan wrong?"
             )}
           </motion.h1>
-          <p className="lede">
+          {p && (
+            <p className="lede">
+              Swapping in either of the other two fixes {pct(p.other_repair_rate)}. With routing built on that pipeline, {fmt(p.false_approvals_per_1k, 1)}{" "}
+              wrong approvals per 1,000 plans, and a new drafting style learned within a few rounds.
+            </p>
+          )}
+          <p className="lede small-lede">
             A segmenter reads walls and doors, a reader reads room tags, a measurer turns pixels into metres, and an exact rule engine applies the
             building code. When a verdict is wrong, the pipeline reruns with each component swapped for the truth, and the label budget goes to
             the one that caused it.

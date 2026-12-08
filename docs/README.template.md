@@ -8,13 +8,15 @@ counterfactuals: rerun the pipeline with each set of components swapped for the 
 component its Shapley share of the error. The reviewers' label budget then goes where the errors
 come from.
 
-On {{SOURCE}} (12 rounds of 250 submissions, a new drafting style from round 5), the platform decided
-**{{AUTO_P}}** of plans without a reviewer with **{{FA_P}} wrong approvals per 1,000**, and cut reviewer
-hours from {{HOURS_H}} to **{{HOURS_P}} per 1,000 plans ({{HOURS_SAVED}} less)**, counting audits and the
-labels it bought. Deciding everything automatically would have approved {{FA_NOROUTE}} non-compliant
-plans per 1,000. Swapping in the component that credit assignment blamed fixed **{{TOP_REPAIR}}** of
-wrong verdicts on its own; swapping in one of the others fixed {{OTHER_REPAIR}}. **{{CLAIMS_HELD}}**
-pre-registered claims held.
+On {{SOURCE}} (12 rounds of 250 submissions, a new drafting style from round 5), swapping in the
+component that credit assignment blamed fixed **{{TOP_REPAIR}}** of wrong verdicts on its own;
+swapping in one of the others fixed {{OTHER_REPAIR}}. The platform made **{{FA_P}} wrong approvals per
+1,000 plans** against {{FA_F}} for the first deployment and {{FA_E}} for an end-to-end CNN, and got
+the new drafting style right **{{B_LAST3_P}}** of the time by the last three rounds, against
+{{B_LAST3_F}} for the first deployment. It decided {{AUTO_P}} of plans without a reviewer and needed
+{{HOURS_P}} reviewer hours per 1,000 plans against {{HOURS_H}} for reviewing everything ({{HOURS_SAVED}}
+less, counting audits and labels). That automation is modest: most plans sit close to a limit the
+measurement cannot settle. **{{CLAIMS_HELD}}** pre-registered claims held.
 
 ![Console](docs/screenshots/overview.png)
 
@@ -55,7 +57,19 @@ truth. From dev world 1 with the starting models.
 
 {{ABLATIONS}}
 
-{{ABLATION_NOTES}}
+* **Credit assignment is right about the culprit; spending on it is not yet better than an even
+  split.** Labels chosen by credit and labels split evenly across masks, tags and measurements
+  reached the same new-style accuracy ({{B_LAST3_P}} and {{B_LAST3_U}}). The even split happens to buy
+  each kind of label every round, which is what the new style needed. The difference shows against
+  the obvious instinct:
+* **More vision labels alone do not fix a new submitter.** Spending every label on masks left
+  new-style accuracy at {{B_LAST3_S}}: the new style's finer scale is a measurement problem, and no
+  number of masks recalibrates a scale.
+* **Learning the new style cost the old one.** After round 5 the platform's accuracy on the original
+  style fell by about {{FORGET}} points as the small segmenter fine-tuned on new-style masks; the
+  first deployment, which never retrains, kept its old accuracy and got the new style wrong.
+* **Routing on model confidence and the shadow mode carry the safety.** The platform's own verdicts,
+  applied to every plan, would have approved {{FA_NOROUTE}} non-compliant plans per 1,000.
 
 ### Claims
 

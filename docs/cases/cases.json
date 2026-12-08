@@ -1,0 +1,53 @@
+[
+ {
+  "component": "seg",
+  "style": "A",
+  "image": "cases/seg.png",
+  "pipeline_said": "R4: bedroom travel 19.58 vs 18.0; R6: 113 m2 with 1 exit",
+  "truth": "R1: bedroom area 5.65 vs 7.0; R4: bedroom travel 19.73 vs 18.0; R6: 112 m2 with 1 exit",
+  "differs_on": [
+   "R1: bedroom area 5.65 vs 7.0",
+   "R4: bedroom travel 19.58 vs 18.0",
+   "R4: bedroom travel 19.73 vs 18.0",
+   "R6: 112 m2 with 1 exit",
+   "R6: 113 m2 with 1 exit"
+  ],
+  "shares": {
+   "seg": 1.0,
+   "read": 0.0,
+   "meas": 0.0
+  }
+ },
+ {
+  "component": "read",
+  "style": "B",
+  "image": "cases/read.png",
+  "pipeline_said": "R3: door 0 clear width 0.70 m",
+  "truth": "R3: door 3 clear width 0.59 m; R5: bathroom opens into kitchen",
+  "differs_on": [
+   "R3: door 0 clear width 0.70 m",
+   "R3: door 3 clear width 0.59 m",
+   "R5: bathroom opens into kitchen"
+  ],
+  "shares": {
+   "seg": 0.0,
+   "read": 1.0,
+   "meas": 0.0
+  }
+ },
+ {
+  "component": "meas",
+  "style": "A",
+  "image": "cases/meas.png",
+  "pipeline_said": "R5: bathroom opens into kitchen",
+  "truth": "R5: bathroom opens into kitchen; R6: 111 m2 with 1 exit",
+  "differs_on": [
+   "R6: 111 m2 with 1 exit"
+  ],
+  "shares": {
+   "seg": 0.0,
+   "read": 0.0,
+   "meas": 1.0
+  }
+ }
+]
