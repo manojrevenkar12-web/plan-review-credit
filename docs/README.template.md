@@ -57,11 +57,11 @@ truth. From dev world 1 with the starting models.
 
 {{ABLATIONS}}
 
-* **Credit assignment is right about the culprit; spending on it is not yet better than an even
-  split.** Labels chosen by credit and labels split evenly across masks, tags and measurements
-  reached the same new-style accuracy ({{B_LAST3_P}} and {{B_LAST3_U}}). The even split happens to buy
-  each kind of label every round, which is what the new style needed. The difference shows against
-  the obvious instinct:
+* **Credit assignment is right about the culprit; spending on it is not clearly better than an
+  even split.** Labels chosen by credit and labels split evenly across masks, tags and measurements
+  reached close new-style accuracy ({{B_LAST3_P}} and {{B_LAST3_U}}), a gap smaller than one world's
+  spread. The even split happens to buy each kind of label every round, which is what the new style
+  needed. The difference shows against the obvious instinct:
 * **More vision labels alone do not fix a new submitter.** Spending every label on masks left
   new-style accuracy at {{B_LAST3_S}}: the new style's finer scale is a measurement problem, and no
   number of masks recalibrates a scale.
@@ -70,6 +70,10 @@ truth. From dev world 1 with the starting models.
   first deployment, which never retrains, kept its old accuracy and got the new style wrong.
 * **Routing on model confidence and the shadow mode carry the safety.** The platform's own verdicts,
   applied to every plan, would have approved {{FA_NOROUTE}} non-compliant plans per 1,000.
+* **The end-to-end CNN is safe only because it hands almost everything to a reviewer.** It gets
+  about a third of plans right on every rule and decides almost none alone, so its wrong approvals
+  depend on the few it does decide. On dev that was up to 36 per 1,000 in one world; on held-out it
+  stayed low, and the claim that it makes five times the platform's wrong approvals missed.
 
 ### Claims
 
@@ -138,8 +142,8 @@ becomes the truth for that component, and the Shapley arithmetic is the same.
   arithmetic would not change.
 * **Small CPU models.** The segmenter is a three-level U-Net trained on CPU; the comparison between
   designs, not the absolute accuracy, is the point.
-* **Four worlds is a small sample.** One world retrained on a different CPU moved wrong approvals
-  from 1.3 to 2.7 per 1,000. Read the per-world tables before trusting a gap smaller than that.
+* **Four worlds is a small sample.** One world retrained on a different runner moved wrong
+  approvals from 1.3 to 2.7 per 1,000. Read the per-world tables before trusting a gap smaller than that.
 
 ## Run it
 
@@ -155,10 +159,11 @@ cd ../web && npm ci && npm run dev          # the console
 ```
 
 Dev results reproduce byte for byte on the machine that produced them (hash `{{DEV_HASH}}`,
-`prc.cli reproduce --strict`). They do not reproduce across CPUs: torch kernels round differently,
-and twelve rounds of training amplify it. CI retrains dev world 1 from scratch on a GitHub runner,
-fails only if the pipeline breaks, and writes every moved metric and every claim to the job summary.
-On the first such run (8 Dec 2026) world 1's platform automated 28% instead of 24% and made 2.7 wrong
-approvals per 1,000 instead of 1.3; four of the 13 claims would have failed on that one world. That
-is the spread a single world carries, and why claims are judged on the mean of four. Held-out worlds
+`prc.cli reproduce --strict`). Across CPUs they may not: torch kernels can round differently, and
+twelve rounds of training amplify it. CI retrains dev world 1 from scratch on a GitHub runner, logs
+the runner's CPU, fails only if the pipeline breaks, and writes every moved metric and every claim
+to the job summary. Of the first two CI runs (8 Dec 2026), one matched dev.json exactly. The other
+drifted: world 1's platform automated 28% instead of 24% and made 2.7 wrong approvals per 1,000
+instead of 1.3, and four of the 13 claims would have failed on that one world. That is the spread a
+single world carries, and why claims are judged on the mean of four. Held-out worlds
 ran once, after the claims were committed; see `docs/HELDOUT_LOG.md`.

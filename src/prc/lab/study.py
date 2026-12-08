@@ -182,10 +182,14 @@ def reproduce(seed: int, tol: float, strict: bool = False) -> tuple[list[str], l
                 if strict:
                     fails.append(f"{design}.{k}: {v} vs {g}")
     a, b = aggregate([ref_world]), aggregate([got_world])
-    report += ["", f"Claims on world {seed} alone (they are judged on the mean of four worlds):", "",
-               "| claim | dev.json | rerun |", "|---|---|---|"]
+    report += [
+        "",
+        f"Claims on world {seed} alone (they are judged on the mean of four worlds):",
+        "",
+        "| claim | dev.json | rerun |",
+        "|---|---|---|",
+    ]
     for c in load("claims.json")["claims"]:
         (ha, va), (hb, vb) = check(a, c), check(b, c)
         report.append(f"| {c['id']} | {'holds' if ha else 'fails'} ({va:.3g}) | {'holds' if hb else 'fails'} ({vb:.3g}) |")
     return fails, report
-

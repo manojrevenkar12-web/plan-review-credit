@@ -25,6 +25,7 @@ jobs:
         with: { python-version: "3.13", cache: pip }
       - run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -c constraints.txt -e .
+      - run: lscpu | grep -E "Model name|Flags" | cut -c1-200 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Dev world 1 retrained from scratch on a clean runner (every design)
         run: cd src && python -m prc.cli reproduce --seed 1 --summary "$GITHUB_STEP_SUMMARY"
 

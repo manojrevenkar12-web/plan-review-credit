@@ -8,15 +8,15 @@ counterfactuals: rerun the pipeline with each set of components swapped for the 
 component its Shapley share of the error. The reviewers' label budget then goes where the errors
 come from.
 
-On dev worlds 1, 2, 3, 4 (12 rounds of 250 submissions, a new drafting style from round 5), swapping in the
+On held-out worlds 101, 102, 103, 104 (12 rounds of 250 submissions, a new drafting style from round 5), swapping in the
 component that credit assignment blamed fixed **81%** of wrong verdicts on its own;
-swapping in one of the others fixed 12%. The platform made **1.2 wrong approvals per
-1,000 plans** against 5.3 for the first deployment and 12.9 for an end-to-end CNN, and got
-the new drafting style right **87.8%** of the time by the last three rounds, against
-13.2% for the first deployment. It decided 20% of plans without a reviewer and needed
-577 reviewer hours per 1,000 plans against 667 for reviewing everything (13%
+swapping in one of the others fixed 14%. The platform made **2.0 wrong approvals per
+1,000 plans** against 14.0 for the first deployment and 3.5 for an end-to-end CNN, and got
+the new drafting style right **85.6%** of the time by the last three rounds, against
+20.0% for the first deployment. It decided 23% of plans without a reviewer and needed
+564 reviewer hours per 1,000 plans against 667 for reviewing everything (15%
 less, counting audits and labels). That automation is modest: most plans sit close to a limit the
-measurement cannot settle. **–** pre-registered claims held.
+measurement cannot settle. **12/13** pre-registered claims held.
 
 ![Console](docs/screenshots/overview.png)
 
@@ -26,14 +26,14 @@ measurement cannot settle. **–** pre-registered claims held.
 
 | | Reviewers only | End-to-end CNN | First deployment | Platform |
 |---|--:|--:|--:|--:|
-| Plans decided without a reviewer | 0% | 3% | 35% | 20% |
-| Wrong approvals per 1,000 plans | 0.0 | 12.9 | 5.3 | 1.2 |
-| Wrong rejections per 1,000 plans | 0.0 | 0.0 | 44.0 | 1.0 |
-| Reviewer hours per 1,000 plans (reviews, audits, labels) | 667 | 649 | 457 | 577 |
-| Verdict right on every rule, all plans | – | 36.5% | 61.9% | 80.5% |
-| … on the new drafting style, after it arrives | – | 35.0% | 14.3% | 74.7% |
-| … on the new style, last three rounds | – | 33.5% | 13.2% | 87.8% |
-| Wrong approvals per 1,000 if nothing were routed | – | 634.4 | 35.3 | 35.7 |
+| Plans decided without a reviewer | 0% | 1% | 25% | 23% |
+| Wrong approvals per 1,000 plans | 0.0 | 3.5 | 14.0 | 2.0 |
+| Wrong rejections per 1,000 plans | 0.0 | 0.0 | 26.0 | 1.5 |
+| Reviewer hours per 1,000 plans (reviews, audits, labels) | 667 | 660 | 516 | 564 |
+| Verdict right on every rule, all plans | – | 35.6% | 65.0% | 80.8% |
+| … on the new drafting style, after it arrives | – | 34.0% | 20.6% | 72.1% |
+| … on the new style, last three rounds | – | 33.5% | 20.0% | 85.6% |
+| Wrong approvals per 1,000 if nothing were routed | – | 607.9 | 50.2 | 36.3 |
 
 **The four designs**
 
@@ -55,9 +55,9 @@ measurement; every wrong verdict in the round, routed or not):
 
 | Phase | Wrong verdicts | Segmenter | Tag reader | Measurement |
 |---|--:|--:|--:|--:|
-| Before the new style (rounds 1–4) | 107 | 37% | 6% | 57% |
-| First round with it (round 5) | 123 | 36% | 14% | 50% |
-| Rounds 6–12 | 347 | 38% | 9% | 53% |
+| Before the new style (rounds 1–4) | 160 | 41% | 7% | 52% |
+| First round with it (round 5) | 111 | 44% | 12% | 44% |
+| Rounds 6–12 | 462 | 41% | 8% | 51% |
 
 ### Three wrong verdicts, three different culprits
 
@@ -80,29 +80,47 @@ truth. From dev world 1 with the starting models.
 
 | Changed from the platform | Automation | Wrong approvals /1k | Reviewer hours /1k | New style, last 3 rounds |
 |---|--:|--:|--:|--:|
-| **Platform** | 20% | 1.2 | 577 | 87.8% |
-| Labels split evenly | 20% | 1.2 | 576 | 87.3% |
-| All labels to the vision model | 16% | 0.8 | 604 | 61.7% |
-| No shadow mode for new styles | 23% | 1.7 | 558 | 87.5% |
-| Route on rule margins only | 21% | 2.1 | 573 | 87.3% |
+| **Platform** | 23% | 2.0 | 564 | 85.6% |
+| Labels split evenly | 20% | 1.8 | 580 | 82.9% |
+| All labels to the vision model | 21% | 3.3 | 575 | 63.9% |
+| No shadow mode for new styles | 25% | 2.4 | 551 | 85.6% |
+| Route on rule margins only | 16% | 2.2 | 606 | 84.3% |
 
-* **Credit assignment is right about the culprit; spending on it is not yet better than an even
-  split.** Labels chosen by credit and labels split evenly across masks, tags and measurements
-  reached the same new-style accuracy (87.8% and 87.3%). The even split happens to buy
-  each kind of label every round, which is what the new style needed. The difference shows against
-  the obvious instinct:
+* **Credit assignment is right about the culprit; spending on it is not clearly better than an
+  even split.** Labels chosen by credit and labels split evenly across masks, tags and measurements
+  reached close new-style accuracy (85.6% and 82.9%), a gap smaller than one world's
+  spread. The even split happens to buy each kind of label every round, which is what the new style
+  needed. The difference shows against the obvious instinct:
 * **More vision labels alone do not fix a new submitter.** Spending every label on masks left
-  new-style accuracy at 61.7%: the new style's finer scale is a measurement problem, and no
+  new-style accuracy at 63.9%: the new style's finer scale is a measurement problem, and no
   number of masks recalibrates a scale.
 * **Learning the new style cost the old one.** After round 5 the platform's accuracy on the original
-  style fell by about 9 points as the small segmenter fine-tuned on new-style masks; the
+  style fell by about 5 points as the small segmenter fine-tuned on new-style masks; the
   first deployment, which never retrains, kept its old accuracy and got the new style wrong.
 * **Routing on model confidence and the shadow mode carry the safety.** The platform's own verdicts,
-  applied to every plan, would have approved 35.7 non-compliant plans per 1,000.
+  applied to every plan, would have approved 36.3 non-compliant plans per 1,000.
+* **The end-to-end CNN is safe only because it hands almost everything to a reviewer.** It gets
+  about a third of plans right on every rule and decides almost none alone, so its wrong approvals
+  depend on the few it does decide. On dev that was up to 36 per 1,000 in one world; on held-out it
+  stayed low, and the claim that it makes five times the platform's wrong approvals missed.
 
 ### Claims
 
-_Held-out run pending._
+| | Claim | Needed | Got |
+|---|---|--:|--:|
+| held | Swapping in the component credit assignment blames fixes at least 75% of wrong verdicts on its own | ≥ 0.75 | 0.814 |
+| held | That is at least 50 points more than swapping in one of the other components | ≥ 0.5 | 0.673 |
+| held | The platform makes at most 2.5 wrong approvals per 1,000 plans | ≤ 2.5 | 2 |
+| held | At most half the wrong approvals of the first deployment | ≤ 0.5 | 0.143 |
+| held | The first deployment wrongly rejects at least 20 plans per 1,000 once the new style arrives | ≥ 20 | 26 |
+| held | Without routing, the platform's own verdicts would approve at least 20 non-compliant plans per 1,000 | ≥ 20 | 36.3 |
+| **missed** | The end-to-end CNN makes at least 5x the platform's wrong approvals | ≥ 5 | 1.75 |
+| held | Verdicts on the new style are right at least 82% of the time in the last three rounds | ≥ 0.82 | 0.856 |
+| held | The platform gets back to its pre-shift accuracy on the new style in at least 3 of 4 worlds | ≥ 0.75 | 1 |
+| held | Spending every label on the vision model leaves new-style accuracy at 75% or below | ≤ 0.75 | 0.639 |
+| held | Credit-guided labels do at least as well as an even split on the new style (within 2 points) | ≥ -0.02 | 0.0272 |
+| held | The platform needs at most 90% of the reviewer hours of reviewing everything | ≤ 0.9 | 0.846 |
+| held | Learning the new style costs the old style at most 12 points of accuracy | ≥ -0.12 | -0.0453 |
 
 ## How it works
 
@@ -167,8 +185,8 @@ becomes the truth for that component, and the Shapley arithmetic is the same.
   arithmetic would not change.
 * **Small CPU models.** The segmenter is a three-level U-Net trained on CPU; the comparison between
   designs, not the absolute accuracy, is the point.
-* **Four worlds is a small sample.** One world retrained on a different CPU moved wrong approvals
-  from 1.3 to 2.7 per 1,000. Read the per-world tables before trusting a gap smaller than that.
+* **Four worlds is a small sample.** One world retrained on a different runner moved wrong
+  approvals from 1.3 to 2.7 per 1,000. Read the per-world tables before trusting a gap smaller than that.
 
 ## Run it
 
@@ -184,10 +202,11 @@ cd ../web && npm ci && npm run dev          # the console
 ```
 
 Dev results reproduce byte for byte on the machine that produced them (hash `20bb82aa46ea2c9c`,
-`prc.cli reproduce --strict`). They do not reproduce across CPUs: torch kernels round differently,
-and twelve rounds of training amplify it. CI retrains dev world 1 from scratch on a GitHub runner,
-fails only if the pipeline breaks, and writes every moved metric and every claim to the job summary.
-On the first such run (8 Dec 2026) world 1's platform automated 28% instead of 24% and made 2.7 wrong
-approvals per 1,000 instead of 1.3; four of the 13 claims would have failed on that one world. That
-is the spread a single world carries, and why claims are judged on the mean of four. Held-out worlds
+`prc.cli reproduce --strict`). Across CPUs they may not: torch kernels can round differently, and
+twelve rounds of training amplify it. CI retrains dev world 1 from scratch on a GitHub runner, logs
+the runner's CPU, fails only if the pipeline breaks, and writes every moved metric and every claim
+to the job summary. Of the first two CI runs (8 Dec 2026), one matched dev.json exactly. The other
+drifted: world 1's platform automated 28% instead of 24% and made 2.7 wrong approvals per 1,000
+instead of 1.3, and four of the 13 claims would have failed on that one world. That is the spread a
+single world carries, and why claims are judged on the mean of four. Held-out worlds
 ran once, after the claims were committed; see `docs/HELDOUT_LOG.md`.
